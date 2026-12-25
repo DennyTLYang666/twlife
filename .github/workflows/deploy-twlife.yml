@@ -1,0 +1,44 @@
+name: Deploy twlife
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app/**'
+      - 'build/**'
+      - 'calc/**'
+      - 'applications/**'
+      - 'exam/**'
+      - 'product/**'
+      - 'utils/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy-twlife.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-twlife
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # 替每一頁加上 APP 外框；拜訪地圖放錯、清單讀不到、連結指到不存在的頁面都會停在這裡
+      - name: 組出網站
+        run: python3 build/build_site.py
+
+      - name: Deploy twlife
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

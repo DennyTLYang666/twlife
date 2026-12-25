@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>試算｜保險工作台</title>
+</head>
+<body>
+<!--RAW--><style>.home-top,main{display:none}.raw{font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;color:#16262c}.raw b{color:#0b5f74}</style>
+<div class="raw"><h1 style="font-size:22px">這是原始檔，還沒組成網站</h1><p>要看完整畫面，請雙擊 twlife 資料夾裡的 <b>preview.bat</b>，瀏覽器會自動打開。</p><p>推上 GitHub 後，部署流程會自動組好再放到 Cloudflare。</p></div><!--/RAW-->
+<!-- 工具清單由 build/build_site.py 從房保工具箱、業務工具箱讀出來填入，新增工具不用改這頁 -->
+<main class="app-page">
+  <div class="app-stick">
+    <label class="app-find"><svg class="app-ic" aria-hidden="true"><use href="#i-search"/></svg><input id="calc-q" type="search" placeholder="找試算，例如 房貸、贈與、保障" aria-label="找試算" autocomplete="off"></label>
+    <div class="app-chips" id="calc-groups" role="group" aria-label="分類"><button type="button" class="app-chip" data-g="" aria-pressed="true">全部</button><!--GROUPS--></div>
+  </div>
+  <!--TOOLS-->
+  <p class="app-hint" id="calc-none" hidden>沒有符合的試算。換個關鍵字，或把分類改成「全部」。</p>
+  <h2 class="app-h">紀錄</h2>
+  <div class="app-list"><a class="app-row" href="../utils/business-toolkit/#history"><span class="app-row-t">試算紀錄</span><span class="app-row-s">按過「儲存紀錄」的試算，存在這台裝置</span></a></div>
+  <p class="app-hint">結果只供試算，實際以銀行、稅捐機關與保險公司文件為準。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// Cloudflare Workers：保險共用內容（文件目錄、考試、試算工具、商品搜尋；純靜態、公開）
+// 由 .github/workflows/deploy-twlife.yml 部署；_site 是流程裡組出來的資料夾，不進 git。
+// name 不可改：改了會變成另一個網址。
+{
+  "name": "twlife",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./_site" }
+}

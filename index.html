@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>保險工作台</title>
+</head>
+<body>
+<!--RAW--><style>.home-top,main{display:none}.raw{font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;color:#16262c}.raw b{color:#0b5f74}</style>
+<div class="raw"><h1 style="font-size:22px">這是原始檔，還沒組成網站</h1><p>要看完整畫面，請雙擊 twlife 資料夾裡的 <b>preview.bat</b>，瀏覽器會自動打開。</p><p>推上 GitHub 後，部署流程會自動組好再放到 Cloudflare。</p></div><!--/RAW-->
+<!-- 要經過 build/build_site.py 才是完整畫面；建議內容也由它填入 -->
+<div class="home-top"><button type="button" class="app-find" data-app-search><svg class="app-ic" aria-hidden="true"><use href="#i-search"/></svg>搜尋試算、文件、商品、考試</button></div>
+<main class="app-page">
+  <h2 class="app-h">置頂</h2>
+  <div class="app-tiles" id="home-pins" hidden></div>
+  <p id="home-pins-empty">還沒有置頂。開啟常用的試算、文件或章節，按圖釘就會放到這裡。</p>
+
+  <div id="home-recent-sec" hidden>
+    <h2 class="app-h">最近使用</h2>
+    <div class="app-list" id="home-recent"></div>
+  </div>
+
+  <div id="home-suggest-sec">
+    <h2 class="app-h">建議</h2>
+    <div class="app-tiles" id="home-suggest"><!--SUGGEST--></div>
+  </div>
+
+  <h2 class="app-h">其他網站</h2>
+  <div class="app-list app-two">
+    <a class="app-row" href="https://eco-dashboard.yangswealth.workers.dev/" target="_blank" rel="noopener"><span class="app-row-t">市場觀察</span><span class="app-row-s">匯率、利率、股市、基金</span></a>
+    <a class="app-row" href="https://map.yangswealth.workers.dev/" target="_blank" rel="noopener"><span class="app-row-t">機能地圖</span><span class="app-row-s">學校、診所、超商、市場</span></a>
+  </div>
+
+  <h2 class="app-h">外觀</h2>
+  <div class="app-seg" id="home-theme" role="group" aria-label="外觀">
+    <button type="button" data-v="auto">跟隨系統</button><button type="button" data-v="light">淺色</button><button type="button" data-v="dark">深色</button>
+  </div>
+  <p class="app-hint">置頂與最近使用只存在這台裝置。要像 APP 一樣使用：iPhone 用 Safari 的「加入主畫面」，Android 用 Chrome 的「安裝應用程式」。</p>
+</main>
+</body>
+</html>

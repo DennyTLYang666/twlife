@@ -1,0 +1,10 @@
+_site/
+.wrangler/
+node_modules/
+__pycache__/
+
+# 客戶資料不進這個公開 repo
+*.csv
+*.ics
+*拜訪*.html
+*行程*.html
