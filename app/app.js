@@ -16,7 +16,7 @@
     var t = load('tw_theme', 'auto');
     html.dataset.theme = t === 'auto' ? (dark.matches ? 'dark' : 'light') : t;
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = KIND === 'home' ? (html.dataset.theme === 'dark' ? '#0d3a47' : '#0b5f74') : html.dataset.theme === 'dark' ? '#182226' : '#ffffff';
+    if (m) m.content = KIND === 'home' ? (html.dataset.theme === 'dark' ? '#0a1215' : '#10303c') : html.dataset.theme === 'dark' ? '#161e22' : '#ffffff';
   }
   applyTheme();
   dark.addEventListener('change', applyTheme);

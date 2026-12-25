@@ -163,7 +163,7 @@ def wrap(rel, text, info, extra=''):
     frame = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>'
              f'<div class="app-bar" role="banner">{back}<div id="app-title">{esc(title)}</div><span id="app-pin-slot"></span>'
              f'<button type="button" class="app-btn" data-app-search aria-label="搜尋全部內容" title="搜尋（按 /）">{svg("search")}</button></div>'
-             f'<div class="app-tabs" role="navigation" aria-label="主選單">{tabs}</div>'
+             f'<div class="app-tabs" role="navigation" aria-label="主選單"><div class="app-brand"><img src="{up}app/icon-192.png" alt="" width="36" height="36"><b>{NAME}</b></div>{tabs}</div>'
              f'<button type="button" id="app-up" aria-label="回到頂部" title="回到頂部">{svg("up")}</button><div id="app-toast" role="status"></div>'
              f'<dialog id="app-search" aria-label="搜尋全部內容"><div class="app-search-top"><div><label class="app-find">{svg("search")}'
              f'<input id="app-q" type="search" placeholder="搜尋試算、文件、商品、考試" aria-label="關鍵字" autocomplete="off"></label>'
@@ -250,6 +250,7 @@ def build():
         _path, info = describe(rel, text, subjects, None)
         if info[0] == 'home':
             text = text.replace('<!--SUGGEST-->', ''.join(tile(*x) for x in SUGGEST))
+            text = text.replace('<!--STAT-->', f'試算 <b>{len(T)}</b> 項、文件 <b>{len(docs)}</b> 份、商品 <b>{len(prods)}</b> 項、考試 <b>{len(subjects)}</b> 科')
         if info[0] == 'exam':   # 考試首頁重新產生後，搜尋結果會連到「人身保險/」這種不存在的資料夾，換成實際資料夾
             text = text.replace('encodeURI(e.sub)', dump({n: d for d, n in subjects.items()}) + '[e.sub]')
         if info[0] == 'calc':
